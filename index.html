@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERCY C 300 — Proyek Mobil Pertama | Pelacak Keuangan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LAYAR LOGIN -->
+  <div id="loginScreen" class="login-screen" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <div class="login-brand">
+        <img class="brand-avatar" src="WhatsApp Image 2026-11-11 at 20.14.41.jpeg" alt="Foto Profil">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px">AKSES TERBATAS</span>
+          <h2 id="loginTitle">MERCY C 300</h2>
+        </div>
+      </div>
+
+      <p class="login-desc">
+        Masukkan nama pengguna dan kata sandi untuk membuka dashboard keuangan dan tabungan mobil impian.
+      </p>
+
+      <form id="loginForm">
+        <label for="loginUsername">Nama Pengguna</label>
+        <input id="loginUsername" type="text" placeholder="Masukan User" autocomplete="username" required>
+
+        <label for="loginPassword">Kata Sandi</label>
+        <input id="loginPassword" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+
+        <p class="login-error hidden" id="loginError">Nama pengguna atau kata sandi salah.</p>
+
+        <button class="primary-btn" type="submit">Masuk ke Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOADER HALAMAN -->
+  <div id="pageLoader" class="page-loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <span>MERCEDES 22</span>
+  </div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" data-tab="overview">
+        <img class="brand-avatar" src="WhatsApp Image 2026-11-11 at 20.14.41.jpeg" alt="Foto Syafrizal">
+        <span>MERCY C 300<small>PROJECT MOBIL PERTAMA</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <button class="nav-btn active" type="button" data-tab="overview" aria-selected="true">Dashboard</button>
+        <button class="nav-btn" type="button" data-tab="c300" aria-selected="false">C300 &amp; Target</button>
+        <button class="nav-btn" type="button" data-tab="analytics" aria-selected="false">Grafik &amp; Laporan</button>
+        <button class="nav-btn" type="button" data-tab="tools" aria-selected="false">Kalender &amp; Kalkulator</button>
+        <button class="nav-btn" type="button" data-tab="settings" aria-selected="false">Pengaturan</button>
+      </nav>
+
+      <div class="header-right">
+        <div class="top-right">
+          <span class="status-dot"></span>
+          PROYEK MERCY C 300
+        </div>
+
+        <button class="notif-bell" id="notifToggleBtn" type="button" aria-label="Pusat Notifikasi">
+          <span>🔔</span>
+          <span class="notif-badge" id="notifBadge">0</span>
+        </button>
+
+        <div class="profile" id="headerProfile">
+          <img id="profileAvatar" src="WhatsApp Image 2026-11-11 at 20.14.41.jpeg" alt="Foto Profil">
+          <div class="profile-info">
+            <h4 id="headerUserName">SYAFRIZAL</h4>
+            <p id="headerUserRole">Owner R1zzz Web Development</p>
+          </div>
+        </div>
+
+        <button class="ghost-btn logout-btn" id="logoutBtn" type="button">Keluar</button>
+      </div>
+    </header>
+
+    <!-- CHIP NAVIGASI KHUSUS HP AGAR RAPI & MUDAH DISENTUH -->
+    <div class="mobile-quick-tabs" aria-label="Pilihan Menu Cepat Mobile">
+      <button class="m-chip active" type="button" data-tab="overview">Dashboard</button>
+      <button class="m-chip" type="button" data-tab="c300">C300 &amp; Target</button>
+      <button class="m-chip" type="button" data-tab="analytics">Grafik &amp; Laporan</button>
+      <button class="m-chip" type="button" data-tab="tools">Kalender &amp; Kalkulator</button>
+      <button class="m-chip" type="button" data-tab="settings">Pengaturan</button>
+    </div>
+
+    <div class="notif-drawer hidden" id="notifDrawer">
+      <div class="notif-head">
+        <strong>Pusat Notifikasi</strong>
+        <button class="text-btn" id="clearNotifBtn" type="button">Bersihkan</button>
+      </div>
+      <div id="notifList" class="notif-list"></div>
+    </div>
+
+    <main id="top">
+      <section class="hero reveal">
+        <div class="hero-copy-col">
+          <p class="eyebrow">KENDALI FINANSIAL &amp; TABUNGAN MOBIL IMPIAN</p>
+          <h1>Selangkah Lebih Dekat <br><span id="typingHeadline">Menuju Mercedes-Benz C300</span></h1>
+          <p class="hero-copy" id="dailyMotivation">Bangun disiplin finansial setiap hari, kelola arus kas dengan cerdas, dan wujudkan mobil pertama impianmu.</p>
+          <div class="hero-tags">
+            <span>01 · NABUNG RUTIN</span>
+            <span>02 · ASAH SKILL</span>
+            <span>03 · TUMBUH KONSISTEN</span>
+            <span class="streak-tag" id="streakBadge">🔥 Runtutan: 0 hari</span>
+          </div>
+          <div class="quick-actions">
+            <button class="primary-btn quick-btn" type="button" id="quickIncomeBtn">+ Tambah Tabungan</button>
+            <button class="secondary-btn quick-btn" type="button" id="quickExpenseBtn">− Catat Pengeluaran</button>
+            <button class="ghost-btn quick-btn" type="button" id="quickPlanBtn">🎯 Target Nabung</button>
+          </div>
+        </div>
+
+        <div class="car-card">
+          <div class="car-label">MOBIL IMPIAN / TARGET UTAMA</div>
+          <div class="car-name" id="heroCarTitle">C 300 <span>MERCEDES</span></div>
+          <div class="car-line"></div>
+          <div class="car-meta">
+            <span id="heroCarBrand">Mercedes-Benz C300</span>
+            <span id="heroTargetDateLabel">Target: 30 Okt 2031</span>
+          </div>
+          <div class="car-photo-wrap">
+            <img id="heroCarImage" src="WhatsApp Image 2026-12-05 at 23.12.29.jpeg" alt="Foto Mobil Mercedes-Benz C300">
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid reveal">
+        <article class="stat-card featured">
+          <div class="stat-top"><span>Total tabungan</span><span class="stat-icon">↗</span></div>
+          <div class="stat-value count-up" id="totalBalance">Rp350.000</div>
+          <div class="stat-note">Saldo awal + pemasukan − pengeluaran</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Target dana</span><span class="stat-icon">◎</span></div>
+          <div class="stat-value" id="targetDisplay">Rp500.000.000</div>
+          <div class="stat-note" id="targetCarNote">Estimasi harga Mercedes-Benz C300</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Sisa target</span><span class="stat-icon">⌁</span></div>
+          <div class="stat-value" id="remaining">Rp499.650.000</div>
+          <div class="stat-note" id="etaText">Perkiraan tercapai: Hitung riwayat</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Progres &amp; Transaksi</span><span class="stat-icon">%</span></div>
+          <div class="stat-value" id="progressText">0,07%</div>
+          <div class="stat-note" id="txCountNote">0 transaksi tercatat</div>
+        </article>
+      </section>
+
+      <!-- TAB 1: DASHBOARD -->
+      <div class="tab-panel active" id="tab-overview">
+        <section class="content-grid reveal">
+          <article class="panel progress-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">PERJALANAN TARGETMU</p><h2>Progres tabungan</h2></div>
+              <span class="pill" id="progressPill">Target · Okt 2031</span>
+            </div>
+            <div class="progress-numbers">
+              <strong id="progressAmount">Rp350.000</strong>
+              <span id="progressTargetSub">dari Rp500.000.000</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-foot">
+              <span id="progressPercent">0,07% terkumpul</span>
+              <span id="remainingShort">Kurang Rp499,65 jt</span>
+            </div>
+
+            <div class="milestones-grid" id="milestonesGrid"></div>
+
+            <div class="mini-chart-box">
+              <div class="mini-chart-head">
+                <span>Grafik Pertumbuhan Tabungan</span>
+                <small id="insightSummary">Mulai catat tabungan rutin untuk mempercepat targetmu.</small>
+              </div>
+              <canvas id="overviewGrowthChart" height="150"></canvas>
+            </div>
+          </article>
+
+          <article class="panel add-panel" id="formCard">
+            <div class="section-heading">
+              <div><p class="eyebrow" id="formEyebrow">CATAT ARUS KAS</p><h2 id="formTitle">Tambah transaksi</h2></div>
+              <button class="text-btn hidden" id="cancelEditBtn" type="button">Batal ubah</button>
+            </div>
+
+            <div class="preset-chips" aria-label="Nominal Cepat">
+               <button class="preset-btn" type="button" data-preset="10000">+Rp10rb</button>
+              <button class="preset-btn" type="button" data-preset="50000">+Rp50rb</button>
+              <button class="preset-btn" type="button" data-preset="100000">+Rp100rb</button>
+              <button class="preset-btn" type="button" data-preset="250000">+Rp250rb</button>
+              <button class="preset-btn" type="button" data-preset="500000">+Rp500rb</button>
+            </div>
+
+            <form id="transactionForm">
+              <input type="hidden" id="editId">
+              <label for="description">Keterangan</label>
+              <input id="description" type="text" placeholder="Contoh: Uang saku / jasa coding / tabungan harian" maxlength="80" required>
+              <div class="form-row">
+                <div><label for="amount">Nominal (Rp)</label><input id="amount" type="number" min="1" step="1" placeholder="100000" required></div>
+                <div>
+                  <label for="type">Jenis</label>
+                  <select id="type">
+                    <option value="income">Pemasukan (Tabungan)</option>
+                    <option value="expense">Pengeluaran</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label for="category">Kategori</label>
+                  <select id="category">
+                    <option>Tabungan Mobil</option>
+                    <option>Uang saku</option>
+                    <option>Jasa coding</option>
+                    <option>Desain</option>
+                    <option>Hadiah</option>
+                    <option>Kebutuhan sekolah</option>
+                    <option>Pribadi</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="txDate">Tanggal</label>
+                  <input id="txDate" type="date" required>
+                </div>
+              </div>
+              <button class="primary-btn" id="submitTxBtn" type="submit">+ Simpan transaksi</button>
+            </form>
+            <p class="form-hint">Semua data tersimpan rapi dan aman di penyimpanan lokal perangkat Anda.</p>
+          </article>
+        </section>
+
+        <section class="bottom-grid reveal">
+          <article class="panel">
+            <div class="section-heading"><div><p class="eyebrow">ARUS KAS</p><h2>Ringkasan transaksi</h2></div></div>
+            <div class="flow-row"><div class="flow-icon income-icon">↓</div><div><span>Total pemasukan</span><strong id="totalIncome">Rp0</strong></div></div>
+            <div class="flow-row"><div class="flow-icon expense-icon">↑</div><div><span>Total pengeluaran</span><strong id="totalExpense">Rp0</strong></div></div>
+            <div class="flow-row"><div class="flow-icon net-icon">=</div><div><span>Saldo bersih transaksi</span><strong id="netFlow">Rp0</strong></div></div>
+            <div class="flow-row"><div class="flow-icon streak-icon">⚡</div><div><span>Target menabung / bulan</span><strong id="monthlyNeedOverview">Rp0</strong></div></div>
+          </article>
+
+          <article class="panel history-panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">AKTIVITAS</p><h2>Riwayat transaksi</h2></div>
+              <button class="text-btn" id="resetBtn" type="button">Reset riwayat</button>
+            </div>
+
+            <div class="filter-bar">
+              <input id="searchTx" type="search" placeholder="Cari keterangan atau kategori...">
+              <select id="filterType">
+                <option value="all">Semua jenis</option>
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+              </select>
+              <input id="filterDate" type="date" title="Saring berdasarkan tanggal">
+              <button class="ghost-btn" id="clearFilterBtn" type="button">Bersihkan saringan</button>
+            </div>
+
+            <div id="transactionList" class="transaction-list">
+              <div class="empty-state">Belum ada transaksi. Mulai catat pemasukan pertamamu hari ini.</div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- TAB 2: MERCEDES C300 & TARGET -->
+      <div class="tab-panel" id="tab-c300">
+        <section class="content-grid reveal">
+          <article class="panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">GARASI IMPIAN</p><h2 id="c300ShowcaseTitle">Mercedes-Benz C300</h2></div>
+              <span class="pill" id="c300StatusBadge">Dalam Perencanaan</span>
+            </div>
+            <div class="showcase-box">
+              <div class="showcase-metric"><span>Target Harga</span><strong id="c300TargetPrice">Rp500.000.000</strong></div>
+              <div class="showcase-metric"><span>Tabungan Terkumpul</span><strong id="c300Saved">Rp350.000</strong></div>
+              <div class="showcase-metric"><span>Sisa Kebutuhan</span><strong id="c300Remaining">Rp499.650.000</strong></div>
+              <div class="showcase-metric"><span>Perkiraan Tercapai</span><strong id="c300Eta">-</strong></div>
+            </div>
+            <p class="showcase-note">
+              Siapkan juga dana cadangan di luar harga unit seperti pajak tahunan, asuransi, perawatan berkala, dan dana darurat agar perjalanan memiliki mobil pertama tetap nyaman dan aman.
+            </p>
+            <div class="badge-shelf" id="achievementBadges"></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">PERENCANAAN TARGET</p><h2>Sistem target tabungan</h2></div>
+            </div>
+            <form id="goalPlannerForm">
+              <label for="goalName">Nama Target / Mobil</label>
+              <input id="goalName" type="text" required>
+              <div class="form-row">
+                <div><label for="goalAmount">Nominal Target (Rp)</label><input id="goalAmount" type="number" min="100000" step="1000" required></div>
+                <div><label for="goalDeadline">Tanggal Target</label><input id="goalDeadline" type="date" required></div>
+              </div>
+              <button class="primary-btn" type="submit">Simpan Target Tabungan</button>
+            </form>
+            <div class="calc-summary">
+              <div><span>Sisa Waktu Menuju Target</span><strong id="monthsLeftText">-</strong></div>
+              <div><span>Kebutuhan Nabung / Bulan</span><strong id="requiredMonthlyText">-</strong></div>
+              <div><span>Kebutuhan Nabung / Hari</span><strong id="requiredDailyText">-</strong></div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- TAB 3: GRAFIK & LAPORAN -->
+      <div class="tab-panel" id="tab-analytics">
+        <section class="panel reveal">
+          <div class="section-heading">
+            <div><p class="eyebrow">ANALISIS VISUAL</p><h2>Grafik finansial</h2></div>
+            <div class="chart-switcher">
+              <button class="chip-btn active" type="button" data-chart="cashflow">Pemasukan vs Pengeluaran</button>
+              <button class="chip-btn" type="button" data-chart="growth">Perkembangan Tabungan</button>
+              <button class="chip-btn" type="button" data-chart="achievement">Persentase Target</button>
+            </div>
+          </div>
+          <canvas id="mainFinanceChart" height="250"></canvas>
+        </section>
+
+        <section class="panel reveal" style="margin-top:16px">
+          <div class="section-heading">
+            <div><p class="eyebrow">REKAP KEUANGAN</p><h2>Laporan keuangan</h2></div>
+            <div class="report-actions">
+              <select id="reportPeriod">
+                <option value="daily">Laporan Harian (Hari Ini)</option>
+                <option value="weekly">Laporan Mingguan (7 Hari)</option>
+                <option value="monthly" selected>Laporan Bulanan (Bulan Ini)</option>
+                <option value="yearly">Laporan Tahunan (Tahun Ini)</option>
+                <option value="all">Semua Periode</option>
+              </select>
+              <button class="secondary-btn" id="exportCsvBtn" type="button">Unduh CSV</button>
+              <button class="primary-btn" id="printReportBtn" type="button">Cetak / PDF</button>
+            </div>
+          </div>
+          <div class="report-kpis">
+            <div><span>Total Pemasukan</span><strong id="repIncome">Rp0</strong></div>
+            <div><span>Total Pengeluaran</span><strong id="repExpense">Rp0</strong></div>
+            <div><span>Tabungan Bersih</span><strong id="repNet">Rp0</strong></div>
+            <div><span>Jumlah Transaksi</span><strong id="repCount">0</strong></div>
+          </div>
+          <div id="reportTableWrap" class="table-wrap"></div>
+        </section>
+      </div>
+
+      <!-- TAB 4: KALENDER & KALKULATOR -->
+      <div class="tab-panel" id="tab-tools">
+        <section class="content-grid reveal">
+          <article class="panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">JEJAK HARIAN</p><h2>Kalender aktivitas keuangan</h2></div>
+              <div class="cal-nav">
+                <button class="ghost-btn" id="prevMonthBtn" type="button">‹</button>
+                <span id="calMonthLabel" class="pill">-</span>
+                <button class="ghost-btn" id="nextMonthBtn" type="button">›</button>
+              </div>
+            </div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">SIMULASI WAKTU</p><h2>Kalkulator kebutuhan menabung</h2></div>
+            </div>
+            <form id="smartCalcForm">
+              <div class="form-row">
+                <div><label for="calcTarget">Target Dana (Rp)</label><input id="calcTarget" type="number" min="10000" step="1000"></div>
+                <div><label for="calcCurrent">Tabungan Saat Ini (Rp)</label><input id="calcCurrent" type="number" min="0" step="1000"></div>
+              </div>
+              <div class="form-row">
+                <div><label for="calcMonthly">Rencana Nabung / Bulan (Rp)</label><input id="calcMonthly" type="number" min="1000" step="1000" value="5000000"></div>
+                <div><label for="calcReturn">Imbal Hasil / Tahun (%)</label><input id="calcReturn" type="number" min="0" max="50" step="0.5" value="0"></div>
+              </div>
+              <button class="primary-btn" type="submit">Hitung Estimasi Waktu</button>
+            </form>
+            <div class="calc-summary" id="smartCalcResult">
+              <div><span>Perkiraan Durasi</span><strong id="calcDurationText">-</strong></div>
+              <div><span>Perkiraan Tanggal Tercapai</span><strong id="calcDateText">-</strong></div>
+              <div><span>Wawasan Finansial</span><strong id="calcInsightText">-</strong></div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- TAB 5: PENGATURAN -->
+      <div class="tab-panel" id="tab-settings">
+        <section class="content-grid reveal">
+          <article class="panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">PROFIL &amp; PREFERENSI</p><h2>Pengaturan profil &amp; target</h2></div>
+            </div>
+            <form id="settingsForm">
+              <div class="form-row">
+                <div><label for="setUserName">Nama Pengguna</label><input id="setUserName" type="text" required></div>
+                <div><label for="setUserRole">Peran / Tagline</label><input id="setUserRole" type="text" required></div>
+              </div>
+              <div class="form-row">
+                <div><label for="setCarModel">Model Mobil Impian</label><input id="setCarModel" type="text" required></div>
+                <div><label for="setTargetPrice">Target Harga (Rp)</label><input id="setTargetPrice" type="number" min="100000" step="1000" required></div>
+              </div>
+              <div class="form-row">
+                <div><label for="setTargetDate">Tanggal Target</label><input id="setTargetDate" type="date" required></div>
+                <div>
+                  <label for="setThemeAccent">Aksen Tema</label>
+                  <select id="setThemeAccent">
+                    <option value="cyan">Sian &amp; Safir (Utama)</option>
+                    <option value="silver">Perak Platinum &amp; Es</option>
+                    <option value="emerald">Zamrud Eksklusif</option>
+                  </select>
+                </div>
+              </div>
+              <button class="primary-btn" type="submit">Simpan Pengaturan</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="section-heading">
+              <div><p class="eyebrow">KELOLA DATA</p><h2>Cadangkan, pulihkan &amp; reset data</h2></div>
+            </div>
+            <p class="form-hint" style="margin-bottom:14px">
+              Simpan cadangan berkas JSON berisi riwayat transaksi dan pengaturanmu, atau pulihkan kembali kapan saja.
+            </p>
+            <div class="backup-actions">
+              <button class="secondary-btn" id="backupJsonBtn" type="button">Cadangkan Data (.JSON)</button>
+              <label class="secondary-btn file-label" for="importJsonInput">Pulihkan Data (.JSON)</label>
+              <input id="importJsonInput" type="file" accept="application/json" class="hidden">
+            </div>
+            <hr class="divider">
+            <button class="danger-btn" id="fullResetBtn" type="button">Reset Seluruh Data &amp; Pengaturan</button>
+          </article>
+        </section>
+      </div>
+
+      <section class="note-banner reveal">
+        <div class="note-symbol">✦</div>
+        <div>
+          <b>Catatan penting</b>
+          <p>Target Rp500.000.000 adalah rencana tabungan untuk mobil impian Mercedes-Benz C300, bukan patokan harga pasti kendaraan. Sebelum membeli, perhitungkan kondisi unit, pajak, asuransi, biaya servis, serta dana darurat, dan hindari memakai dana kebutuhan pokok atau utang berisiko.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Mercedes-Benz C 300 · PROYEK MOBIL PERTAMA</span>
+      <span>DIKEMBANGKAN OLEH R1ZZZ WEB DEVELOPMENT · PELACAK RUPIAH (IDR)</span>
+    </footer>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Mobile">
+    <button class="m-nav-btn active" type="button" data-tab="overview">🏠<span>Beranda</span></button>
+    <button class="m-nav-btn" type="button" data-tab="c300">🚗<span>C300</span></button>
+    <button class="m-nav-btn" type="button" data-tab="analytics">📊<span>Laporan</span></button>
+    <button class="m-nav-btn" type="button" data-tab="tools">🧮<span>Alat</span></button>
+    <button class="m-nav-btn" type="button" data-tab="settings">⚙️<span>Setelan</span></button>
+  </nav>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="script.js"></script>
+</body>
+</html>
